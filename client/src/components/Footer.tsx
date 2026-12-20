@@ -1,28 +1,15 @@
 export default function Footer() {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <footer className="py-8 px-6 bg-black text-white">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="mb-4 md:mb-0">
-            <p className="text-sm">&copy; 2024 Andile Mhlanga. All rights reserved.</p>
-          </div>
-          <div className="flex space-x-6 text-sm">
-            <a href="#" className="hover:text-gray-300 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-gray-300 transition-colors">Terms of Service</a>
-            <button 
-              onClick={() => scrollToSection('contact')} 
-              className="hover:text-gray-300 transition-colors"
-            >
-              Contact
-            </button>
-          </div>
+    <footer className="bg-black px-6 py-8 text-white">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm md:flex-row">
+        <p>&copy; {new Date().getFullYear()} Andile Mhlanga</p>
+        <div className="flex gap-6">
+          <a href="https://github.com/andile593" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/andile-mhlanga20/" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300">
+            LinkedIn
+          </a>
         </div>
       </div>
     </footer>

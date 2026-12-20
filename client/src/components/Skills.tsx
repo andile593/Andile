@@ -1,76 +1,57 @@
-import { Palette, Smartphone, Layers, Zap, Lock, Code2 } from 'lucide-react';
-import {
-  SiJavascript,
-  SiTypescript,
-  SiReact,
-  SiNodedotjs,
-  SiPostgresql,
-  SiFigma,
-  SiGit,
-  SiPrisma,
-  SiPostman,
-  SiVercel,
-} from 'react-icons/si';
-
 const skillCategories = [
   {
-    title: "Development",
-    skills: [
-      { name: "JavaScript / TypeScript", icon: SiTypescript },
-      { name: "React, Redux", icon: SiReact },
-      { name: "Node.js & Express", icon: SiNodedotjs },
-      { name: "PostgreSQL, MongoDB, Prisma", icon: SiPostgresql },
-      { name: "REST APIs, JWT Authentication", icon: Lock }
-    ]
+    title: "Frontend Development",
+    items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML & CSS", "Tailwind CSS", "Redux Toolkit", "Figma (UI design)"],
   },
   {
-    title: "UI/UX DESIGN",
-    skills: [
-      { name: "Visual Design & Responsive layouts", icon: Palette },
-      { name: "Wireframing & Prototyping", icon: Smartphone },
-      { name: "Design Systems", icon: Layers },
-      { name: "User Testing & Interaction Design", icon: Zap }
-    ]
+    title: "Backend Development",
+    items: ["Node.js", "Express.js", "REST APIs", "JWT authentication", "Socket.io (real-time updates)", "Zod validation", "Python (automation scripts)"],
+    growing: ["C#", "ASP.NET Core"],
   },
   {
-    title: "Tools & Tech",
-    skills: [
-      { name: "Figma, Adobe XD", icon: SiFigma },
-      { name: "Git & GitHub", icon: SiGit },
-      { name: "VS Code", icon: Code2 },
-      { name: "Prisma ORM", icon: SiPrisma },
-      { name: "Postman/RapidAPI", icon: SiPostman },
-      { name: "Deployment: Vercel, Render, Netlify", icon: SiVercel },
-    ]
-  }
+    title: "Databases",
+    items: ["PostgreSQL", "MongoDB", "Prisma", "Supabase"],
+    growing: ["SQL Server", "Entity Framework Core"],
+  },
+  {
+    title: "DevOps and Deployment",
+    items: ["Git & GitHub", "GitHub Actions", "Docker", "Vercel", "Railway", "Render"],
+  },
+  {
+    title: "AI-assisted Development",
+    items: ["Claude Code", "LLM API integration (Google Gemini)", "Validating model output with schemas", "Reviewing and testing AI-generated code"],
+  },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-16 px-6 bg-gray-50">
-      <div className="max-w-6xl mx-auto">
+    <section id="skills" className="scroll-mt-20 bg-gray-50 px-6 py-16">
+      <div className="mx-auto max-w-6xl">
         <div className="mb-12">
-          <h2 className="text-sm font-semibold text-gray-600 mb-4 tracking-wide uppercase">Skills</h2>
-          <h3 className="text-4xl font-bold mb-6 leading-tight text-gray-900">
-            FULL-STACK ENGINEERING MEETS USER-CENTERED DESIGN
-          </h3>
+          <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-600">Skills</p>
+          <h2 className="mb-4 text-4xl font-bold leading-tight text-gray-900">Technical skills</h2>
+          <p className="max-w-2xl text-gray-700">
+            Technologies I've used in the projects above. C# and .NET are an area of growing
+            specialisation, marked below.
+          </p>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {skillCategories.map((category, index) => (
-            <div key={index} className="bg-white rounded-xl p-6 shadow-sm">
-              <h4 className="font-bold text-xl mb-6 text-gray-900">{category.title}</h4>
-              <div className="space-y-3">
-                {category.skills.map((skill, skillIndex) => {
-                  const IconComponent = skill.icon;
-                  return (
-                    <div key={skillIndex} className="flex items-center space-x-3">
-                      <IconComponent className="w-5 h-5 text-gray-600" />
-                      <span className="text-gray-900">{skill.name}</span>
-                    </div>
-                  );
-                })}
-              </div>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((category) => (
+            <div key={category.title} className="rounded-xl bg-white p-6 shadow-sm">
+              <h3 className="mb-4 text-lg font-bold text-gray-900">{category.title}</h3>
+              <ul className="space-y-2 text-gray-800">
+                {category.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+                {category.growing?.map((item) => (
+                  <li key={item}>
+                    {item}{" "}
+                    <span className="ml-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-900 border border-amber-200">
+                      Growing
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

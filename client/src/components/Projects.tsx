@@ -1,88 +1,67 @@
-import { useState } from "react";
 import { Link } from "wouter";
-import { featuredProjects } from "@/lib/projects";
-
-
-function ProjectImage({ src, title }: { src?: string; title: string }) {
-  const [failed, setFailed] = useState(false);
-
-  if (!src || failed) {
-    return (
-      <div className="w-full h-64 bg-gray-900 flex flex-col items-center justify-center text-gray-500">
-        <svg
-          className="w-10 h-10 mb-2 opacity-60"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-          />
-        </svg>
-        <span className="text-xs tracking-wide uppercase">{title}</span>
-      </div>
-    );
-  }
-
-  return (
-    <img
-      src={src}
-      alt={title}
-      className="w-full h-64 object-cover"
-      onError={() => setFailed(true)}
-    />
-  );
-}
+import { additionalProjects, featuredProjects } from "@/lib/projects";
+import {
+  CompactCard,
+  ProjectImage,
+  ProjectLinks,
+  StatusBadge,
+  TagList,
+} from "@/components/ProjectParts";
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-16 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section id="projects" className="scroll-mt-20 px-6 py-16">
+      <div className="mx-auto max-w-6xl">
         <div className="mb-12">
-          <h2 className="text-sm font-semibold text-gray-600 mb-4 tracking-wide uppercase">Projects</h2>
-          <h3 className="text-4xl font-bold mb-6 leading-tight text-gray-900">
-            CODED EXPERIENCES, DESIGNED WITH INTENTION
-          </h3>
-          <p className="text-gray-600 max-w-2xl">
-            From wireframes to deployable code, I lead projects through every phase—UX strategy, frontend UI, backend APIs, and database modeling. I've built full-stack applications using React, TypeScript, Node.js, PostgreSQL, and more, always ensuring design and function work seamlessly together.
-            <br />
-            Each project reflects a blend of creativity and code—responsive interfaces, scalable backends, and thoughtful user flows.
+          <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-600">Projects</p>
+          <h2 className="mb-6 text-4xl font-bold leading-tight text-gray-900">Featured projects</h2>
+          <p className="max-w-2xl text-gray-700">
+            Three projects that best show how I work: an AI-assisted app with a controlled
+            workflow, a live e-commerce platform, and a backend API focused on data isolation.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {featuredProjects.map((project) => (
-            <div key={project.id} className="project-card bg-white rounded-xl shadow-lg overflow-hidden">
-              <ProjectImage src={project.image} title={project.title} />
-              <div className="p-6">
-                <h4 className="font-bold text-xl mb-2 text-gray-900">{project.title}</h4>
-                <p className="text-gray-600 mb-4">{project.description}</p>
-                <div className="flex justify-between items-center">
+        <div className="mb-20 space-y-12">
+          {featuredProjects.map((project, index) => (
+            <article
+              key={project.slug}
+              className="project-card grid overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg md:grid-cols-2"
+            >
+              <div className={index % 2 === 1 ? "md:order-last" : ""}>
+                <ProjectImage src={project.image} title={project.title} noUi={project.noUi} label={project.imageLabel} />
+              </div>
+              <div className="flex flex-col justify-center gap-4 p-6 md:p-8">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="text-sm text-gray-600">{project.category}</span>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-black text-white px-4 py-2 rounded-md text-sm hover:bg-gray-800 transition-colors"
+                  <StatusBadge status={project.status} />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900">{project.title}</h3>
+                <p className="text-gray-700">{project.summary}</p>
+                <TagList tags={project.tags} />
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="rounded-md bg-black px-4 py-2 text-sm text-white hover:bg-gray-800"
                   >
-                    {project.buttonText}
-                  </a>
+                    View case study<span className="sr-only">: {project.title}</span>
+                  </Link>
+                  <ProjectLinks project={project} />
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
-        <div className="text-center">
-          <Link
-            href="/projects"
-            className="inline-block border-2 border-black text-black px-8 py-3 rounded-md hover:bg-black hover:text-white transition-colors"
-          >
-            View All Projects
-          </Link>
+        <div id="other-projects" className="scroll-mt-20">
+          <h2 className="mb-2 text-2xl font-bold text-gray-900">Other projects</h2>
+          <p className="mb-8 max-w-2xl text-gray-700">
+            Earlier work, collaborations and works in progress.
+          </p>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {additionalProjects.map((project) => (
+              <CompactCard key={project.slug} project={project} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
